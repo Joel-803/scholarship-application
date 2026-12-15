@@ -1,0 +1,88 @@
+/* Shared styles for the form and confirmation page */
+:root {
+    --cream: #f8efe3;
+    --paper: #fffdf9;
+    --brown: #38251e;
+    --muted: #70584c;
+    --terracotta: #a34830;
+    --border: #d9c7b8;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+    background: radial-gradient(ellipse at top left, #f1d4bd, transparent 65%), var(--cream);
+    color: var(--brown);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+.card {
+    width: 100%;
+    max-width: 620px;
+    padding: clamp(24px, 6vw, 48px);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--terracotta);
+    border-radius: 20px;
+    box-shadow: 0 18px 50px #58321d15;
+}
+.eyebrow {
+    margin: 0 0 12px;
+    color: var(--terracotta);
+    font-size: .75rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+}
+h1 {
+    margin: 0 0 12px;
+    font-family: Georgia, serif;
+    font-size: clamp(1.85rem, 5vw, 2.65rem);
+    line-height: 1.15;
+    letter-spacing: -.035em;
+}
+.intro { color: var(--muted); margin: 0 0 28px; }
+form { display: grid; gap: 22px; }
+.name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: grid; gap: 7px; min-width: 0; }
+.field label { font-weight: 650; font-size: .9rem; }
+input[type="text"], input[type="email"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--brown);
+    font: inherit;
+}
+input::placeholder { color: #806c60; }
+.agreement { display: flex; align-items: flex-start; gap: 10px; font-size: .9rem; color: var(--muted); }
+input[type="checkbox"] { accent-color: var(--terracotta); width: 18px; height: 18px; flex-shrink: 0; margin: 3px 0 0; }
+.button {
+    display: block;
+    width: 100%;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--terracotta);
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.button:hover { background: #813722; }
+:focus-visible { outline: 3px solid #a34830; outline-offset: 3px; }
+.confirmation { text-align: center; }
+.success-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 24px auto; border-radius: 50%; background: #f3dfd1; color: var(--terracotta); font-size: 2rem; }
+.confirmation .intro { margin-bottom: 12px; }
+.email-display { background: var(--cream); border-radius: 9px; padding: 14px; margin: 0 0 28px; font-weight: 650; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+    .name-grid { grid-template-columns: 1fr; gap: 22px; }
+    body { padding: 20px 14px; }
+}
